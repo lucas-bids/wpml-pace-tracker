@@ -61,7 +61,7 @@ export function DayTicketsCard({
         </span>
         <Link 
           to="/tickets" 
-          className="text-sm font-medium text-blue-600 hover:text-blue-800 transition"
+          className="text-sm font-medium text-gray-600 hover:text-gray-800 transition"
         >
           View all tickets
         </Link>

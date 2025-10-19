@@ -3,3 +3,26 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 /* DO NOT DELETE THESE TAILWIND IMPORTS, OTHERWISE THE STYLING WILL NOT RENDER AT ALL */
+
+/* Animated gradient background */
+@keyframes gradientShift {
+  0% {
+    background: linear-gradient(135deg, #f8f9fc 0%, #e8eaf6 50%, #f3e5f5 100%);
+  }
+  25% {
+    background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 50%, #f8f9fc 100%);
+  }
+  50% {
+    background: linear-gradient(135deg, #f3e5f5 0%, #f8f9fc 50%, #e8eaf6 100%);
+  }
+  75% {
+    background: linear-gradient(135deg, #f8f9fc 0%, #e8eaf6 50%, #f3e5f5 100%);
+  }
+  100% {
+    background: linear-gradient(135deg, #f8f9fc 0%, #e8eaf6 50%, #f3e5f5 100%);
+  }
+}
+
+.animated-gradient {
+  animation: gradientShift 12s ease-in-out infinite;
+}

@@ -12,15 +12,15 @@ export function Card({
   variant = 'default'
 }: CardProps) {
   const variants = {
-    default: 'bg-white rounded-2xl shadow-sm border border-gray-100',
-    dark: 'bg-gray-900 text-white rounded-2xl shadow-md',
-    accent: 'bg-blue-600 text-white rounded-2xl shadow-md',
-    glass: 'bg-white/90 backdrop-blur-sm rounded-2xl shadow-md border border-gray-100'
+    default: 'bg-white rounded-3xl shadow-sm border border-gray-100',
+    dark: 'bg-gray-900 text-white rounded-3xl shadow-md',
+    accent: 'bg-gray-500 text-white rounded-3xl shadow-md',
+    glass: 'bg-white/90 backdrop-blur-sm rounded-3xl shadow-md border border-gray-100'
   };
   const headerVariants = {
     default: 'px-6 py-5 border-b border-gray-100',
     dark: 'px-6 py-5 border-b border-gray-800',
-    accent: 'px-6 py-5 border-b border-blue-700',
+    accent: 'px-6 py-5 border-b border-gray-700',
     glass: 'px-6 py-5 border-b border-gray-100'
   };
   const titleVariants = {

@@ -90,31 +90,24 @@ export function MonthStatsCard({
   const progressPercentage = Math.min(100, Math.round(ticketsThisMonth / monthlyGoal * 100));
   const stats = [{
     label: 'Tickets today',
-    value: ticketsToday,
-    highlight: true,
-    color: 'bg-blue-500'
+    value: ticketsToday
   }, {
     label: 'Daily average',
     value: dailyAverage,
-    icon: isOnTrack ? <TrendingUpIcon size={16} className="text-lime-500" /> : <TrendingDownIcon size={16} className="text-red-500" />,
-    color: isOnTrack ? 'bg-lime-500' : 'bg-red-500'
+    icon: isOnTrack ? <TrendingUpIcon size={16} className="text-emerald-400" /> : <TrendingDownIcon size={16} className="text-red-500" />
   }, {
     label: 'Daily goal',
     value: monthSettings.dailyGoal,
-    icon: <TargetIcon size={16} className="text-blue-500" />,
-    color: 'bg-blue-500'
+    icon: <TargetIcon size={16} className="text-gray-500" />
   }, {
     label: 'Remaining',
-    value: remainingTickets,
-    color: 'bg-amber-500'
+    value: remainingTickets
   }, {
     label: 'Days off',
-    value: daysOffCount,
-    color: 'bg-gray-500'
+    value: daysOffCount
   }, {
     label: 'Hours of extra tasks',
-    value: `${monthSettings.extraTaskHours}h`,
-    color: 'bg-green-500'
+    value: `${monthSettings.extraTaskHours}h`
   }];
   return <Card title={formatMonthTitle(currentMonth)}>
       <div className="mb-6">
@@ -125,19 +118,18 @@ export function MonthStatsCard({
           </span>
         </div>
         <div className="w-full bg-gray-200 rounded-full h-2.5">
-          <div className={`h-2.5 rounded-full ${isOnTrack ? 'bg-lime-500' : 'bg-blue-500'}`} style={{
+          <div className={`h-2.5 rounded-full ${isOnTrack ? 'bg-emerald-400' : 'bg-gray-400'}`} style={{
           width: `${progressPercentage}%`
         }}></div>
         </div>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        {stats.map((stat, index) => <div key={index} className={`relative overflow-hidden rounded-xl ${stat.highlight ? 'bg-gradient-to-br from-gray-900 to-gray-800 text-white' : 'bg-white border border-gray-100'} p-4 flex flex-col items-center justify-center text-center`}>
-            {!stat.highlight && <div className={`absolute top-0 left-0 w-full h-1 ${stat.color}`}></div>}
-            <div className={`text-2xl font-bold ${stat.highlight ? 'text-white' : 'text-gray-800'} flex items-center`}>
+        {stats.map((stat, index) => <div key={index} className="relative overflow-hidden rounded-xl bg-white border border-gray-100 p-4 flex flex-col items-center justify-center text-center">
+            <div className="text-2xl font-bold text-gray-800 flex items-center">
               {stat.icon && <span className="mr-1">{stat.icon}</span>}
               {stat.value}
             </div>
-            <div className={`text-sm mt-1 ${stat.highlight ? 'text-gray-300' : 'text-gray-500'}`}>
+            <div className="text-sm mt-1 text-gray-500">
               {stat.label}
             </div>
           </div>)}

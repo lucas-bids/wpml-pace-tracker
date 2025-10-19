@@ -1,6 +1,7 @@
 import { Navigation } from './components/Navigation';
 import { QuickAddCard } from './components/QuickAddCard';
 import { MonthStatsCard } from './components/MonthStatsCard';
+import { AvatarOverviewCard } from './components/AvatarOverviewCard';
 import { DayTicketsCard } from './components/DayTicketsCard';
 import { Settings } from './pages/Settings';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -50,13 +51,13 @@ export function App({
   };
   // If on settings page, render the Settings component
   if (settingsPage) {
-    return <div className="min-h-screen w-full bg-[#f8f9fc] text-gray-800">
+    return <div className="min-h-screen w-full animated-gradient text-gray-800">
         <Navigation currentMonth={currentMonth} onPrevMonth={onPrevMonth} onNextMonth={onNextMonth} />
         <Settings settings={monthSettings} onUpdateSettings={handleUpdateMonthSettings} currentMonth={currentMonth} />
       </div>;
   }
   // Otherwise render the main dashboard
-  return <div className="min-h-screen w-full bg-[#f8f9fc] text-gray-800">
+  return <div className="min-h-screen w-full animated-gradient text-gray-800">
       <Navigation currentMonth={currentMonth} onPrevMonth={onPrevMonth} onNextMonth={onNextMonth} />
       <main className="flex-1 px-6 py-8 pt-32">
         <div className="max-w-7xl mx-auto">
@@ -68,10 +69,11 @@ export function App({
               Track and manage your support ticket workflow
             </p>
           </header>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <QuickAddCard onAddTicket={onAddTicket} />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <AvatarOverviewCard tickets={tickets} currentMonth={currentMonth} monthSettings={monthSettings} />
             <MonthStatsCard tickets={tickets} currentMonth={currentMonth} monthSettings={monthSettings} />
-            <div className="lg:col-span-2">
+            <QuickAddCard onAddTicket={onAddTicket} />
+            <div className="lg:col-span-3">
               <DayTicketsCard tickets={tickets.filter(ticket => {
               const today = new Date();
               const ticketDate = new Date(ticket.date);
