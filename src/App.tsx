@@ -1,5 +1,5 @@
 import { Navigation } from './components/Navigation';
-import { QuickAddCard } from './components/QuickAddCard';
+import { QuickAddBar } from './components/QuickAddBar';
 import { MonthStatsCard } from './components/MonthStatsCard';
 import { AvatarOverviewCard } from './components/AvatarOverviewCard';
 import { DayTicketsCard } from './components/DayTicketsCard';
@@ -69,10 +69,15 @@ export function App({
               Track and manage your support ticket workflow
             </p>
           </header>
+          
+          {/* Quick Add Bar - Full width below header */}
+          <QuickAddBar onAddTicket={onAddTicket} />
+          
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <AvatarOverviewCard tickets={tickets} currentMonth={currentMonth} monthSettings={monthSettings} />
-            <MonthStatsCard tickets={tickets} currentMonth={currentMonth} monthSettings={monthSettings} />
-            <QuickAddCard onAddTicket={onAddTicket} />
+            <div className="lg:col-span-2">
+              <MonthStatsCard tickets={tickets} currentMonth={currentMonth} monthSettings={monthSettings} />
+            </div>
             <div className="lg:col-span-3">
               <DayTicketsCard tickets={tickets.filter(ticket => {
               const today = new Date();
