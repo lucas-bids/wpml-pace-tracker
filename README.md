@@ -6,6 +6,8 @@ The goal was to help support team members track their ticket pace, daily output,
 
 This project was never officially implemented internally, but it represents a product initiative I identified, designed, and prototyped based on a real operational need.
 
+**Live project:** https://pace-tracker-94.netlify.app
+
 ## Preview
 
 ### Dashboard
