@@ -165,7 +165,7 @@ export function Settings({
                       onChange={(e) => setDailyGoal(Number(e.target.value))}
                       className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime-500 focus:border-transparent text-lg font-bold text-gray-700"
                     />
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-500">
+                    <span className="px-6 absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-500">
                       tickets/day
                     </span>
                   </div>
@@ -193,7 +193,7 @@ export function Settings({
                       }
                       className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime-500 focus:border-transparent text-lg font-bold text-gray-700"
                     />
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-500">
+                    <span className="px-6 absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-500">
                       hours
                     </span>
                   </div>
